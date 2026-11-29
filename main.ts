@@ -853,7 +853,10 @@ function drawLead(cv, s, i, x, y, w, h) {
   cv.fill(x + 8, y + 90, 8, 8, rc);
   drawText(cv, s.r + ' • ' + s.f + ' ' + MARK(s.c), x + 20, y + 90, 1, INK2);
   const lines = wrapText(s.t, w - 16, 2);
-  lines.slice(0, 2).forEach((ln, k) => drawText(cv, ln, x + 8, y + 104 + k * 15, 2, INK));
+  // Leading fix (2026-11-29): headline block moved up 4 px and line pitch
+  // 15 -> 16, so a wrapped 2nd line ("JETS" / "ELECTION" / "LABOR") no
+  // longer sits on the caption at y+134 — 5 px clear gap now, was 1 px.
+  lines.slice(0, 2).forEach((ln, k) => drawText(cv, ln, x + 8, y + 100 + k * 16, 2, INK));
   drawText(cv, s.d, x + 8, y + 134, 1, INK2);
   drawText(cv, s.p, x + 8, y + 144, 1, INK2);
 }
